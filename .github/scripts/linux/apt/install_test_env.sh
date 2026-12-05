@@ -15,7 +15,7 @@ git clone https://github.com/cinecert/asdcplib.git && cd asdcplib
 git checkout rel_2_13_2
 mkdir build && cd build
 
-cmake ..
+cmake  -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
 sudo cmake --build . --target install --config Release -- -j$(nproc)
 
 cd "$BASE_DIR"
