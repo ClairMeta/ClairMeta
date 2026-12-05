@@ -1,7 +1,7 @@
 # Clairmeta - (C) YMAGIS S.A.
 # See LICENSE for more information
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from clairmeta.dcp_check import CheckerBase
 from clairmeta.dcp_utils import list_cpl_assets
@@ -66,7 +66,7 @@ class Checker(CheckerBase):
         if date_str:
             try:
                 date = datetime.strptime(date_str, "%Y%m%d").replace(
-                    tzinfo=timezone.utc
+                    tzinfo=UTC
                 )
             except ValueError:
                 self.fatal_error(
@@ -74,7 +74,7 @@ class Checker(CheckerBase):
                     "format",
                 )
 
-            now = datetime.now(timezone.utc)
+            now = datetime.now(UTC)
             if date > now:
                 self.error("Date suggest a composition from the future", "future")
 
