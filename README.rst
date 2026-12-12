@@ -32,7 +32,7 @@ Installation
 
 Requirements:
 
--  Python: 3.8 or later
+-  Python: 3.11 or later
 -  Platform: Windows (with limitations), macOS, Linux
 -  External (non-python) dependencies:
     -  asdcplib

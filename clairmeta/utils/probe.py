@@ -144,8 +144,7 @@ def probe_mxf_clean(in_meta):
     # Generic cleanup
     for k, v in in_meta.items():
         # Remove BitRate unit suffix
-        if v.endswith("Mb/s"):
-            v = v[:-4]
+        v = v.removesuffix("Mb/s")
 
         # Try to transform ratios string
         try:
